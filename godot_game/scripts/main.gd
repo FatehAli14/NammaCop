@@ -71,7 +71,7 @@ func _ready() -> void:
 	player_civilian.display_name = "Aarav"
 	player_civilian.setup_visual(asset_loader)
 
-	for p in [player_cop, player_civilian]:
+	for p: PlayerController in [player_cop, player_civilian]:
 		p.interact_requested.connect(_on_player_interact_requested)
 		p.whistle_requested.connect(_on_player_whistle_requested)
 		p.phone_toggled.connect(_on_player_phone_toggled)

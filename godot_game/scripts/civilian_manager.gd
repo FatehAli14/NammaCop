@@ -42,7 +42,7 @@ func _spawn_ambient_civilians() -> void:
 	]
 	for i in range(10):
 		var loop: Array = loops[i % loops.size()]
-		var start_idx := i % loop.size()
+		var start_idx: int = i % loop.size()
 		var pos: Vector3 = loop[start_idx]
 		_spawn_civilian("WALKER", pos, {
 			"waypoints": loop,
@@ -51,13 +51,13 @@ func _spawn_ambient_civilians() -> void:
 		})
 
 	# 2. 4 Commuters waiting at the BMTC Bus Stop (Vector3(18.0, 0.14, -17.5))
-	var bus_spots := [
+	var bus_spots: Array[Vector3] = [
 		Vector3(16.2, FOOTPATH_Y, -16.6),
 		Vector3(17.4, FOOTPATH_Y, -16.4),
 		Vector3(18.9, FOOTPATH_Y, -16.5),
 		Vector3(20.1, FOOTPATH_Y, -16.8),
 	]
-	for bp in bus_spots:
+	for bp: Vector3 in bus_spots:
 		_spawn_civilian("BUS_WAIT", bp, {
 			"home_pos": bp,
 			"look_dir": Vector3(0.0, 0.0, 1.0),
@@ -65,13 +65,13 @@ func _spawn_ambient_civilians() -> void:
 		})
 
 	# 3. 4 Crosswalk Pedestrians obeying NS / EW pedestrian walk signals
-	var cross_routes := [
+	var cross_routes: Array[Dictionary] = [
 		{"axis": "NS", "a": Vector3(-12.4, FOOTPATH_Y, -13.8), "b": Vector3(12.4, FOOTPATH_Y, -13.8)},
 		{"axis": "NS", "a": Vector3(12.4, FOOTPATH_Y, 13.8), "b": Vector3(-12.4, FOOTPATH_Y, 13.8)},
 		{"axis": "EW", "a": Vector3(-13.8, FOOTPATH_Y, -12.4), "b": Vector3(-13.8, FOOTPATH_Y, 12.4)},
 		{"axis": "EW", "a": Vector3(13.8, FOOTPATH_Y, 12.4), "b": Vector3(13.8, FOOTPATH_Y, -12.4)},
 	]
-	for cr in cross_routes:
+	for cr: Dictionary in cross_routes:
 		_spawn_civilian("CROSSWALK", cr["a"], {
 			"cross_axis": cr["axis"],
 			"point_a": cr["a"],
@@ -82,11 +82,11 @@ func _spawn_ambient_civilians() -> void:
 
 
 func _spawn_civilian(role_mode: String, pos: Vector3, extra: Dictionary) -> Dictionary:
-	var shirt_choices := [
+	var shirt_choices: Array[Color] = [
 		Color(0.22, 0.48, 0.68), Color(0.76, 0.34, 0.24), Color(0.24, 0.56, 0.42),
 		Color(0.74, 0.58, 0.20), Color(0.46, 0.32, 0.62), Color(0.84, 0.85, 0.88),
 	]
-	var skin_choices := [
+	var skin_choices: Array[Color] = [
 		Color(0.64, 0.45, 0.33), Color(0.55, 0.37, 0.26), Color(0.72, 0.53, 0.40),
 	]
 	var palette := {
@@ -153,7 +153,7 @@ func _update_civilian(c: Dictionary, delta: float) -> void:
 	if mode == "PANIC":
 		c["panic_timer"] -= delta
 		_set_phone_visible(c, false)
-		var away := (node.global_position - c["react_target"])
+		var away: Vector3 = (node.global_position - c["react_target"])
 		away.y = 0.0
 		if away.length_squared() < 0.04:
 			away = Vector3(1.0, 0.0, 1.0)
@@ -169,7 +169,7 @@ func _update_civilian(c: Dictionary, delta: float) -> void:
 		return
 
 	if mode == "RECORDING":
-		var look := (c["react_target"] - node.global_position)
+		var look: Vector3 = (c["react_target"] - node.global_position)
 		look.y = 0.0
 		if look.length_squared() > 0.01:
 			_face_direction(node, look.normalized())
@@ -231,7 +231,7 @@ func _update_civilian(c: Dictionary, delta: float) -> void:
 
 func _animate_walk(c: Dictionary, speed: float, delta: float, arms_up: bool) -> void:
 	c["phase"] += delta * speed * 3.6
-	var s := sin(c["phase"])
+	var s: float = sin(c["phase"])
 	if is_instance_valid(c["leg_l"]):
 		(c["leg_l"] as Node3D).rotation_degrees.x = s * 28.0
 	if is_instance_valid(c["leg_r"]):
@@ -415,7 +415,7 @@ func resolve_argument(pair_id: String, calm: bool) -> void:
 		arg["resolved"] = true
 		if is_instance_valid(arg["marker"]):
 			(arg["marker"] as Node3D).visible = false
-		for arm_key in ["a_arm_r", "a_arm_l", "b_arm_r", "b_arm_l"]:
+		for arm_key: String in ["a_arm_r", "a_arm_l", "b_arm_r", "b_arm_l"]:
 			if is_instance_valid(arg[arm_key]):
 				(arg[arm_key] as Node3D).rotation_degrees = Vector3.ZERO
 		if calm:

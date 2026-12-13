@@ -60,8 +60,8 @@ func _init_shared_materials() -> void:
 
 func _resolve_model_path(model_key: String) -> String:
 	var base_name: String = MODEL_FILES.get(model_key, model_key)
-	for ext in [".glb", ".gltf"]:
-		var candidate := MODELS_DIR + base_name + ext
+	for ext: String in [".glb", ".gltf"]:
+		var candidate: String = MODELS_DIR + base_name + ext
 		if ResourceLoader.exists(candidate) or FileAccess.file_exists(candidate):
 			return candidate
 	return ""
@@ -634,7 +634,7 @@ func _build_ambulance(root: Node3D, wheels: Array, headlights: Array, taillights
 
 	# Emergency Red Stripes + Red Cross Emblems on both sides
 	_add_mesh(root, "RedStripe", _box(Vector3(2.09, 0.22, 4.27)), red_stripe, Vector3(0.0, 1.05, 0.52))
-	for sx in [-1.05, 1.05]:
+	for sx: float in [-1.05, 1.05]:
 		_add_mesh(root, "CrossH_%s" % str(sx), _box(Vector3(0.03, 0.16, 0.48)), red_stripe, Vector3(sx, 1.65, 0.6))
 		_add_mesh(root, "CrossV_%s" % str(sx), _box(Vector3(0.03, 0.48, 0.16)), red_stripe, Vector3(sx, 1.65, 0.6))
 

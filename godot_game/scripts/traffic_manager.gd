@@ -55,7 +55,7 @@ func _init_lanes() -> void:
 
 func _seed_initial_traffic() -> void:
 	for i in range(8):
-		var lane := _lanes[i % _lanes.size()]
+		var lane: Dictionary = _lanes[i % _lanes.size()]
 		var vtype := _pick_ambient_vehicle_type()
 		var offset := _rng.randf_range(26.0, 84.0)
 		var pos := _lane_pos(lane, lane["spawn"] - _forward_coord(lane) * offset)
@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 				to_remove.append(i)
 
 	for idx in range(to_remove.size() - 1, -1, -1):
-		var rem_idx := to_remove[idx]
+		var rem_idx: int = to_remove[idx]
 		var dead: Node3D = _vehicles[rem_idx]["node"]
 		if is_instance_valid(dead):
 			dead.queue_free()
@@ -247,7 +247,7 @@ func _update_sirens(sirens: Array, flash_red: bool) -> void:
 # ------------------------------------------------------------------------------
 
 func _try_spawn_ambient() -> void:
-	var lane := _lanes[_rng.randi_range(0, _lanes.size() - 1)]
+	var lane: Dictionary = _lanes[_rng.randi_range(0, _lanes.size() - 1)]
 	var vtype := _pick_ambient_vehicle_type()
 	var pos := _lane_pos(lane, lane["spawn"])
 	if _is_spot_crowded(pos, 11.5):
@@ -285,7 +285,7 @@ func _try_spawn_ambient() -> void:
 
 
 func spawn_quest_violator(persona: String, violation: String, vtype: String) -> Node3D:
-	var lane := _lanes[1] # NS_N_OUTER
+	var lane: Dictionary = _lanes[1] # NS_N_OUTER
 	if vtype == "scooter":
 		lane = _lanes[5] # EW_E_OUTER
 	elif vtype == "auto_rickshaw":
@@ -314,7 +314,7 @@ func spawn_quest_violator(persona: String, violation: String, vtype: String) -> 
 
 func spawn_emergency_ambulance() -> Dictionary:
 	_ambulance_cleared_emitted = false
-	var lane := _lanes[0] # NS_N_INNER (X = -3.8, heading -Z North)
+	var lane: Dictionary = _lanes[0] # NS_N_INNER (X = -3.8, heading -Z North)
 
 	# 1. Stubborn blocking vehicle right ahead of ambulance near stop line
 	var block_pos := Vector3(-3.8, 0.0, 22.0)
@@ -468,7 +468,7 @@ func try_pull_over_in_view(origin: Vector3, forward: Vector3, max_dist: float = 
 	if best_idx < 0:
 		return {}
 
-	var v := _vehicles[best_idx]
+	var v: Dictionary = _vehicles[best_idx]
 	v["state"] = "PULLED_OVER"
 	v["speed"] = 0.0
 	var info := _build_vehicle_info(v)
@@ -559,7 +559,7 @@ func _find_best_vehicle_index(origin: Vector3, forward: Vector3, max_dist: float
 	var best_score := -99999.0
 
 	for i in range(_vehicles.size()):
-		var v := _vehicles[i]
+		var v: Dictionary = _vehicles[i]
 		var node: Node3D = v["node"]
 		if not is_instance_valid(node):
 			continue
@@ -645,12 +645,12 @@ func _pick_vehicle_palette(vtype: String) -> Dictionary:
 		"auto_rickshaw":
 			return {"primary": Color(0.06, 0.42, 0.18), "secondary": Color(0.95, 0.74, 0.08)}
 		"scooter":
-			var cols := [Color(0.14, 0.30, 0.62), Color(0.76, 0.16, 0.18), Color(0.24, 0.26, 0.30), Color(0.90, 0.42, 0.12)]
+			var cols: Array[Color] = [Color(0.14, 0.30, 0.62), Color(0.76, 0.16, 0.18), Color(0.24, 0.26, 0.30), Color(0.90, 0.42, 0.12)]
 			return {"primary": cols[_rng.randi_range(0, cols.size() - 1)]}
 		"bmtc_bus":
 			return {"primary": Color(0.06, 0.34, 0.72)}
 		_:
-			var sedan_cols := [Color(0.75, 0.78, 0.82), Color(0.16, 0.22, 0.34), Color(0.58, 0.12, 0.14), Color(0.22, 0.24, 0.26), Color(0.88, 0.88, 0.90)]
+			var sedan_cols: Array[Color] = [Color(0.75, 0.78, 0.82), Color(0.16, 0.22, 0.34), Color(0.58, 0.12, 0.14), Color(0.22, 0.24, 0.26), Color(0.88, 0.88, 0.90)]
 			return {"primary": sedan_cols[_rng.randi_range(0, sedan_cols.size() - 1)]}
 
 

@@ -364,7 +364,7 @@ func _ensure_quest_vehicles_in_bounds() -> void:
 		return
 	if active_quest_id == "silk_board_rush":
 		for i in range(_q1_targets.size()):
-			var v := _q1_targets[i]
+			var v: Node3D = _q1_targets[i]
 			if not is_instance_valid(v) or v.global_position.length() > 68.0:
 				if is_instance_valid(v):
 					traffic_manager.release_vehicle(v)

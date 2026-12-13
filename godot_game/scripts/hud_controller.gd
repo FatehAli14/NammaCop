@@ -166,9 +166,9 @@ func _process(delta: float) -> void:
 # ------------------------------------------------------------------------------
 
 func set_character_info(info: Dictionary) -> void:
-	var role_raw := str(info.get("role", "cop")).strip_edges().to_lower()
+	var role_raw: String = str(info.get("role", "cop")).strip_edges().to_lower()
 	var is_civ := role_raw in ["civilian", "citizen", "aarav"]
-	var raw_name := str(info.get("name", "Aarav" if is_civ else "Constable Vikram")).strip_edges()
+	var raw_name: String = str(info.get("name", "Aarav" if is_civ else "Constable Vikram")).strip_edges()
 	var short_name := raw_name.replace("Constable ", "").to_upper()
 	if short_name.is_empty():
 		short_name = "AARAV" if is_civ else "VIKRAM"
@@ -177,11 +177,11 @@ func set_character_info(info: Dictionary) -> void:
 	_char_badge_label.text = "%s [%s]" % [short_name, badge_role]
 	_char_badge_label.add_theme_color_override("font_color", GOLD_ACCENT if is_civ else CYAN_ACCENT)
 
-	var karma := int(info.get("karma", 50))
-	var challans := int(info.get("challans", 0))
-	var reports := int(info.get("reports", 0))
-	var chai_count := int(info.get("chai_count", 0))
-	var cam_mode := str(info.get("camera_mode", "1st Person"))
+	var karma: int = int(info.get("karma", 50))
+	var challans: int = int(info.get("challans", 0))
+	var reports: int = int(info.get("reports", 0))
+	var chai_count: int = int(info.get("chai_count", 0))
+	var cam_mode: String = str(info.get("camera_mode", "1st Person"))
 
 	if is_civ:
 		_char_stats_label.text = "Karma: %d  •  Public Eye: %d  •  Chai: %d" % [karma, reports, chai_count]
@@ -198,33 +198,33 @@ func set_character_info(info: Dictionary) -> void:
 
 
 func set_telemetry(info: Dictionary) -> void:
-	var fps := int(round(float(info.get("fps", Engine.get_frames_per_second()))))
-	var latency_ms := maxi(0, int(round(float(info.get("latency_ms", 0.0)))))
-	var is_online := bool(info.get("online", false))
-	var using_ov := bool(info.get("using_openvino", false))
-	var raw_dev := str(info.get("device", "i5-12450HX")).strip_edges()
+	var fps: int = int(round(float(info.get("fps", Engine.get_frames_per_second()))))
+	var latency_ms: int = maxi(0, int(round(float(info.get("latency_ms", 0.0)))))
+	var is_online: bool = bool(info.get("online", false))
+	var using_ov: bool = bool(info.get("using_openvino", false))
+	var raw_dev: String = str(info.get("device", "i5-12450HX")).strip_edges()
 	var dev_str := "CPU: i5-12450HX" if (raw_dev.is_empty() or raw_dev.to_upper() == "CPU") else ("CPU: " + raw_dev if not raw_dev.to_upper().begins_with("CPU") else raw_dev)
 
 	var status_label := "Offline" if is_online else "Fallback"
-	var backend_str := "Intel OpenVINO GenAI" if (using_ov or not is_online) else str(info.get("backend", "Intel OpenVINO GenAI"))
+	var backend_str: String = "Intel OpenVINO GenAI" if (using_ov or not is_online) else str(info.get("backend", "Intel OpenVINO GenAI"))
 	if backend_str.is_empty():
 		backend_str = "Intel OpenVINO GenAI"
 
 	_telemetry_label.text = "%s | %s | %dms | %s" % [backend_str, dev_str, latency_ms, status_label]
 	_telemetry_dot.color = EMERALD_ACCENT if (is_online and using_ov) else (CYAN_ACCENT if is_online else GOLD_ACCENT)
 
-	var ns_sig := str(info.get("ns_signal", "GREEN")).to_upper()
-	var ew_sig := str(info.get("ew_signal", "RED")).to_upper()
+	var ns_sig: String = str(info.get("ns_signal", "GREEN")).to_upper()
+	var ew_sig: String = str(info.get("ew_signal", "RED")).to_upper()
 	_telemetry_sub_label.text = "RTX 3050 Forward+ • %d FPS   |   Signals  NS: %s  •  EW: %s" % [fps, ns_sig, ew_sig]
 
 
 func set_quest_info(info: Dictionary) -> void:
-	var title := str(info.get("title", "Bengaluru Beat Patrol"))
-	var desc := str(info.get("description", "Patrol Silk Board Junction."))
-	var completed := int(info.get("completed_count", 0))
-	var total_q := maxi(1, int(info.get("total_quests", 3)))
-	var timer_sec := float(info.get("timer", 0.0))
-	var quest_role := str(info.get("role", "cop")).to_upper()
+	var title: String = str(info.get("title", "Bengaluru Beat Patrol"))
+	var desc: String = str(info.get("description", "Patrol Silk Board Junction."))
+	var completed: int = int(info.get("completed_count", 0))
+	var total_q: int = maxi(1, int(info.get("total_quests", 3)))
+	var timer_sec: float = float(info.get("timer", 0.0))
+	var quest_role: String = str(info.get("role", "cop")).to_upper()
 
 	_quest_title_label.text = "[%s] %s" % [quest_role, title]
 	_quest_obj_label.text = desc
@@ -291,15 +291,15 @@ func flash_phone_shutter() -> void:
 
 func show_dialogue(data: Dictionary) -> void:
 	_dialogue_open = true
-	var role_raw := str(data.get("role", "cop")).strip_edges().to_lower()
+	var role_raw: String = str(data.get("role", "cop")).strip_edges().to_lower()
 	_dialogue_role = "civilian" if role_raw in ["civilian", "citizen", "aarav"] else "cop"
 	_dialogue_panel.visible = true
 	_crosshair_container.visible = false
 	_prompt_panel.visible = false
 
-	var speaker := str(data.get("speaker_name", data.get("persona", "Bengaluru Commuter")))
-	var plate := str(data.get("plate", ""))
-	var violation := str(data.get("violation", "Silk Board Junction Inquiry"))
+	var speaker: String = str(data.get("speaker_name", data.get("persona", "Bengaluru Commuter")))
+	var plate: String = str(data.get("plate", ""))
+	var violation: String = str(data.get("violation", "Silk Board Junction Inquiry"))
 	_dlg_persona_label.text = speaker
 	_dlg_violation_label.text = "%s  •  %s" % [violation, plate] if not plate.is_empty() else violation
 
@@ -310,7 +310,7 @@ func show_dialogue(data: Dictionary) -> void:
 		_dlg_role_tag.text = "TRAFFIC STOP"
 		_dlg_role_tag.add_theme_color_override("font_color", CYAN_ACCENT)
 
-	var opening := str(data.get("opening_line", "..."))
+	var opening: String = str(data.get("opening_line", "..."))
 	_dlg_speech_label.text = "\"%s\"" % opening
 	_dlg_emergency_badge.visible = false
 	_dlg_delta_label.visible = false
@@ -353,15 +353,15 @@ func set_dialogue_waiting(waiting: bool) -> void:
 
 func update_dialogue_turn(data: Dictionary) -> void:
 	set_dialogue_waiting(false)
-	var speaker := str(data.get("speaker", ""))
+	var speaker: String = str(data.get("speaker", ""))
 	if not speaker.is_empty():
 		_dlg_persona_label.text = speaker
 
-	var line := str(data.get("dialogue", "..."))
+	var line: String = str(data.get("dialogue", "..."))
 	_dlg_speech_label.text = "\"%s\"" % line
 	_target_anger = float(clampi(int(data.get("anger", int(_target_anger))), 0, 100))
 
-	var anger_delta := int(data.get("anger_delta", 0))
+	var anger_delta: int = int(data.get("anger_delta", 0))
 	_dlg_delta_label.visible = true
 	if anger_delta > 0:
 		_dlg_delta_label.text = "+%d%%" % anger_delta
@@ -375,8 +375,8 @@ func update_dialogue_turn(data: Dictionary) -> void:
 
 	_dlg_emergency_badge.visible = bool(data.get("is_genuine_emergency", false))
 
-	var lat := int(round(float(data.get("latency_ms", 0.0))))
-	var backend := str(data.get("backend", ""))
+	var lat: int = int(round(float(data.get("latency_ms", 0.0))))
+	var backend: String = str(data.get("backend", ""))
 	if not backend.is_empty():
 		_dlg_backend_label.text = "%s • %dms" % [backend, lat]
 
@@ -950,10 +950,10 @@ func _rebuild_tone_buttons(tones: Array) -> void:
 		child.queue_free()
 	_tone_buttons.clear()
 
-	for item in tones:
+	for item: Variant in tones:
 		var td: Dictionary = item if item is Dictionary else {"id": str(item), "label": str(item)}
-		var tid := str(td.get("id", "calm"))
-		var tlabel := str(td.get("label", tid.capitalize()))
+		var tid: String = str(td.get("id", "calm"))
+		var tlabel: String = str(td.get("label", tid.capitalize()))
 
 		var btn := Button.new()
 		btn.text = tlabel
@@ -978,10 +978,10 @@ func _rebuild_action_buttons(actions: Array) -> void:
 	if list.is_empty():
 		list = [{"id": "walk_away", "label": "Step Back"}]
 
-	for item in list:
+	for item: Variant in list:
 		var ad: Dictionary = item if item is Dictionary else {"id": str(item), "label": str(item)}
-		var aid := str(ad.get("id", "walk_away"))
-		var alabel := str(ad.get("label", aid.capitalize()))
+		var aid: String = str(ad.get("id", "walk_away"))
+		var alabel: String = str(ad.get("label", aid.capitalize()))
 
 		var btn := Button.new()
 		btn.text = alabel
@@ -1337,9 +1337,11 @@ class _MinimapControl extends Control:
 		draw_arc(center, radius * 0.80, 0.0, TAU, 48, Color(0.22, 0.82, 0.96, 0.14), 1.0, true)
 
 		# Clipped Roads (matching Silk Board / Indiranagar layout)
-		for seg in ROAD_SEGMENTS:
-			var w0 := Vector3(seg[0].x, 0.0, seg[0].y)
-			var w1 := Vector3(seg[1].x, 0.0, seg[1].y)
+		for seg: Array in ROAD_SEGMENTS:
+			var seg_a: Vector2 = seg[0]
+			var seg_b: Vector2 = seg[1]
+			var w0 := Vector3(seg_a.x, 0.0, seg_a.y)
+			var w1 := Vector3(seg_b.x, 0.0, seg_b.y)
 			var width_px: float = float(seg[2]) * scale_px
 			var p0 := _world_to_radar(w0, center, radius)
 			var p1 := _world_to_radar(w1, center, radius)

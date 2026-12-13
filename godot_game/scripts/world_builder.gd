@@ -273,13 +273,13 @@ func _build_ground_and_roads() -> void:
 	var yellow_paint := _flat_paint_mat(Color(0.94, 0.72, 0.08), 0.45)
 
 	# Zebra Crossings on all 4 Silk Board main arms (12.2m to 15.4m)
-	for arm_dir in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(1, 0, 0)]:
+	for arm_dir: Vector3 in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(1, 0, 0)]:
 		var is_ns: bool = absf(arm_dir.z) > 0.5
 		var center_offset: float = 13.8
-		for idx in range(-4, 5):
-			var lateral := idx * 2.15
-			var pos := arm_dir * center_offset
-			var stripe_size := Vector3(1.05, 0.02, 3.2) if is_ns else Vector3(3.2, 0.02, 1.05)
+		for idx: int in range(-4, 5):
+			var lateral: float = idx * 2.15
+			var pos: Vector3 = arm_dir * center_offset
+			var stripe_size: Vector3 = Vector3(1.05, 0.02, 3.2) if is_ns else Vector3(3.2, 0.02, 1.05)
 			if is_ns:
 				pos.x = lateral
 			else:
@@ -287,8 +287,8 @@ func _build_ground_and_roads() -> void:
 			_add_marking(markings_root, pos, stripe_size, white_paint)
 
 		# Solid white stop line at 16.2m
-		var stop_pos := arm_dir * 16.2
-		var stop_size := Vector3(9.6, 0.02, 0.36) if is_ns else Vector3(0.36, 0.02, 9.6)
+		var stop_pos: Vector3 = arm_dir * 16.2
+		var stop_size: Vector3 = Vector3(9.6, 0.02, 0.36) if is_ns else Vector3(0.36, 0.02, 9.6)
 		if is_ns:
 			stop_pos.x = -5.2 if arm_dir.z > 0.0 else 5.2
 		else:
@@ -305,7 +305,7 @@ func _build_ground_and_roads() -> void:
 		_add_marking(markings_root, stop_pos, stop_size, white_paint)
 
 	# Yellow Junction Box Grid at Silk Board Center
-	for r in [-9.2, 9.2]:
+	for r: float in [-9.2, 9.2]:
 		_add_marking(markings_root, Vector3(0.0, 0.012, r), Vector3(18.4, 0.02, 0.25), yellow_paint)
 		_add_marking(markings_root, Vector3(r, 0.012, 0.0), Vector3(0.25, 0.02, 18.4), yellow_paint)
 
@@ -313,10 +313,10 @@ func _build_ground_and_roads() -> void:
 	for d in range(18, 106, 7):
 		if absi(d - int(SIDE_ROAD_OFFSET)) < 8:
 			continue
-		for sign_v in [-1.0, 1.0]:
-			for lane_x in [-5.6, 5.6]:
+		for sign_v: float in [-1.0, 1.0]:
+			for lane_x: float in [-5.6, 5.6]:
 				_add_marking(markings_root, Vector3(lane_x, 0.012, sign_v * float(d)), Vector3(0.18, 0.02, 3.0), white_paint)
-			for lane_z in [-5.6, 5.6]:
+			for lane_z: float in [-5.6, 5.6]:
 				_add_marking(markings_root, Vector3(sign_v * float(d), 0.012, lane_z), Vector3(3.0, 0.02, 0.18), white_paint)
 
 	# Central Raised Medians (yellow-black kerbs) on all 4 arms
@@ -331,16 +331,16 @@ func _build_ground_and_roads() -> void:
 		[Vector3(39.0, 0.14, 0.0), Vector3(44.0, 0.28, 1.1)],
 		[Vector3(91.0, 0.14, 0.0), Vector3(32.0, 0.28, 1.1)],
 	]
-	for seg in median_segments:
+	for seg: Array in median_segments:
 		_add_static_box(markings_root, "Median", seg[0], seg[1], kerb_mat, true)
 
 	# Outer district side-road centre lines
-	for sx in [-SIDE_ROAD_OFFSET, SIDE_ROAD_OFFSET]:
+	for sx: float in [-SIDE_ROAD_OFFSET, SIDE_ROAD_OFFSET]:
 		for d in range(-102, 103, 8):
 			if absf(float(d)) < MAIN_ROAD_HALF + 2.0 or absf(absf(float(d)) - SIDE_ROAD_OFFSET) < 8.0:
 				continue
 			_add_marking(markings_root, Vector3(sx, 0.012, float(d)), Vector3(0.16, 0.02, 3.2), yellow_paint)
-	for sz in [-SIDE_ROAD_OFFSET, SIDE_ROAD_OFFSET]:
+	for sz: float in [-SIDE_ROAD_OFFSET, SIDE_ROAD_OFFSET]:
 		for d in range(-102, 103, 8):
 			if absf(float(d)) < MAIN_ROAD_HALF + 2.0 or absf(absf(float(d)) - SIDE_ROAD_OFFSET) < 8.0:
 				continue
@@ -384,25 +384,25 @@ func _build_footpaths_and_kerbs() -> void:
 		[SIDE_ROAD_OFFSET + SIDE_ROAD_HALF, DISTRICT_HALF],   # 74 .. 110
 	]
 
-	for bx in bands:
-		for bz in bands:
+	for bx: Array in bands:
+		for bz: Array in bands:
 			var x_min: float = bx[0]
 			var x_max: float = bx[1]
 			var z_min: float = bz[0]
 			var z_max: float = bz[1]
-			var w := x_max - x_min
-			var d := z_max - z_min
-			var cx := (x_min + x_max) * 0.5
-			var cz := (z_min + z_max) * 0.5
-			for sx in [-1.0, 1.0]:
-				for sz in [-1.0, 1.0]:
-					var center := Vector3(sx * cx, FOOTPATH_HEIGHT * 0.5, sz * cz)
+			var w: float = x_max - x_min
+			var d: float = z_max - z_min
+			var cx: float = (x_min + x_max) * 0.5
+			var cz: float = (z_min + z_max) * 0.5
+			for sx: float in [-1.0, 1.0]:
+				for sz: float in [-1.0, 1.0]:
+					var center: Vector3 = Vector3(sx * cx, FOOTPATH_HEIGHT * 0.5, sz * cz)
 					_add_static_box(fp_root, "FootpathSlab", center, Vector3(w, FOOTPATH_HEIGHT, d), fp_mat, true)
 					# Yellow-black kerb trim along the main avenue edges of inner blocks
 					if is_equal_approx(x_min, MAIN_ROAD_HALF):
-						var kerb_x := sx * (x_min + 0.16)
+						var kerb_x: float = sx * (x_min + 0.16)
 						_add_static_box(fp_root, "KerbNS", Vector3(kerb_x, FOOTPATH_HEIGHT * 0.52, sz * cz), Vector3(0.32, FOOTPATH_HEIGHT + 0.02, d), kerb_mat, false)
-						var kerb_z := sz * (z_min + 0.16)
+						var kerb_z: float = sz * (z_min + 0.16)
 						_add_static_box(fp_root, "KerbEW", Vector3(sx * cx, FOOTPATH_HEIGHT * 0.52, kerb_z), Vector3(w, FOOTPATH_HEIGHT + 0.02, 0.32), kerb_mat, false)
 
 
@@ -466,7 +466,7 @@ func _build_flyover() -> void:
 	_add_static_box(fly_root, "FlyoverTopRoad", Vector3(0.0, 7.53, 0.0), Vector3(8.5, 0.04, 214.0), asset_loader.get_wet_asphalt_material(), false)
 
 	# Concrete Piers sitting cleanly inside the central median (X = 0)
-	for pz in [-86.0, -54.0, -25.0, 25.0, 54.0, 86.0]:
+	for pz: float in [-86.0, -54.0, -25.0, 25.0, 54.0, 86.0]:
 		var pier := StaticBody3D.new()
 		pier.name = "FlyoverPier_%d" % int(pz)
 		pier.position = Vector3(0.0, 3.4, pz)
@@ -526,7 +526,7 @@ func _build_flyover() -> void:
 		arm.material_override = steel_mat
 		fly_root.add_child(arm)
 
-		for sx in [-1.55, 1.55]:
+		for sx: float in [-1.55, 1.55]:
 			var bulb := MeshInstance3D.new()
 			var bmesh := BoxMesh.new()
 			bmesh.size = Vector3(0.55, 0.08, 0.24)
@@ -565,7 +565,7 @@ func _create_gantry_sign(parent: Node3D, pos: Vector3, rot_y: float, title: Stri
 	parent.add_child(g)
 
 	if full_span:
-		for sx in [-11.4, 11.4]:
+		for sx: float in [-11.4, 11.4]:
 			_add_static_box(g, "Pillar", Vector3(sx, 3.0, 0.0), Vector3(0.28, 6.0, 0.28), steel_mat, true)
 		_add_static_box(g, "CrossBeam", Vector3(0.0, 5.85, 0.0), Vector3(23.2, 0.32, 0.32), steel_mat, false)
 		_attach_sign_board(g, Vector3(0.0, 5.15, 0.0), title, subtitle)
@@ -596,7 +596,7 @@ func _attach_sign_board(parent: Node3D, local_pos: Vector3, title: String, subti
 	parent.add_child(board)
 
 	# Dual-sided crisp Kannada + English Label3D typography
-	for face in [1.0, -1.0]:
+	for face: float in [1.0, -1.0]:
 		var lbl := Label3D.new()
 		lbl.text = "%s\n%s" % [title, subtitle]
 		lbl.font = _sign_font
@@ -637,7 +637,7 @@ func _build_traffic_signals() -> void:
 		{"pos": Vector3(11.8, 0.0, 11.8), "rot_y": 90.0, "axis": "EW"},
 	]
 
-	for c in corners:
+	for c: Dictionary in corners:
 		var post := Node3D.new()
 		post.position = c["pos"]
 		post.rotation_degrees.y = c["rot_y"]
@@ -850,7 +850,7 @@ func _build_chai_stall() -> void:
 	_add_static_box(stall, "CounterBase", Vector3(0.0, 0.55, 0.0), Vector3(3.2, 0.92, 1.9), wood_mat, false)
 	_add_static_box(stall, "CounterTop", Vector3(0.0, 1.04, 0.0), Vector3(3.3, 0.08, 2.0), steel_mat, false)
 	_add_static_box(stall, "BackPanel", Vector3(0.0, 1.68, -0.82), Vector3(3.2, 1.35, 0.14), wood_mat, false)
-	for px in [-1.5, 1.5]:
+	for px: float in [-1.5, 1.5]:
 		_add_static_box(stall, "Post", Vector3(px, 1.75, 0.85), Vector3(0.10, 1.5, 0.10), steel_mat, false)
 
 	var roof := MeshInstance3D.new()
@@ -873,7 +873,7 @@ func _build_chai_stall() -> void:
 	samovar.material_override = brass_mat
 	stall.add_child(samovar)
 
-	for cx in [0.25, 0.48, 0.72]:
+	for cx: float in [0.25, 0.48, 0.72]:
 		var cup := MeshInstance3D.new()
 		var cc := CylinderMesh.new()
 		cc.top_radius = 0.045
@@ -943,7 +943,7 @@ func _build_bmtc_bus_stop() -> void:
 
 	_add_static_box(stop, "ShelterBackGlass", Vector3(0.0, 1.35, -0.72), Vector3(4.6, 2.2, 0.06), glass_mat, false)
 	_add_static_box(stop, "ShelterRoof", Vector3(0.0, 2.65, 0.10), Vector3(5.0, 0.14, 2.1), bmtc_blue, false)
-	for px in [-2.2, 0.0, 2.2]:
+	for px: float in [-2.2, 0.0, 2.2]:
 		_add_static_box(stop, "ShelterPost", Vector3(px, 1.35, -0.75), Vector3(0.12, 2.5, 0.12), steel_mat, false)
 	_add_static_box(stop, "Bench", Vector3(0.0, 0.54, -0.20), Vector3(3.4, 0.09, 0.55), steel_mat, false)
 	_add_static_box(stop, "BenchLegL", Vector3(-1.3, 0.32, -0.20), Vector3(0.10, 0.42, 0.45), steel_mat, false)
@@ -1030,7 +1030,7 @@ func _build_trees_and_city_blocks() -> void:
 	add_child(city_root)
 
 	# Avenue trees along the inner block sidewalks (avoiding landmarks & corners)
-	var tree_coords := [
+	var tree_coords: Array[Vector3] = [
 		Vector3(-13.8, FOOTPATH_HEIGHT, -30.0), Vector3(-13.8, FOOTPATH_HEIGHT, -48.0),
 		Vector3(13.8, FOOTPATH_HEIGHT, -30.0), Vector3(13.8, FOOTPATH_HEIGHT, -48.0),
 		Vector3(-13.8, FOOTPATH_HEIGHT, 30.0), Vector3(-13.8, FOOTPATH_HEIGHT, 48.0),
@@ -1040,7 +1040,7 @@ func _build_trees_and_city_blocks() -> void:
 		Vector3(-30.0, FOOTPATH_HEIGHT, 13.8), Vector3(-48.0, FOOTPATH_HEIGHT, 13.8),
 		Vector3(30.0, FOOTPATH_HEIGHT, 13.8), Vector3(48.0, FOOTPATH_HEIGHT, 13.8),
 	]
-	for tp in tree_coords:
+	for tp: Vector3 in tree_coords:
 		_add_avenue_tree(city_root, tp)
 
 	# Modern Bengaluru commercial towers & Indiranagar storefronts (plazas near junction left open!)
@@ -1072,7 +1072,7 @@ func _build_trees_and_city_blocks() -> void:
 		{"pos": Vector3(34.0, 0.0, 88.0), "size": Vector3(22.0, 33.0, 20.0), "col": Color(0.17, 0.21, 0.26), "glass": Color(0.90, 0.75, 0.42)},
 	]
 
-	for b in buildings:
+	for b: Dictionary in buildings:
 		_add_commercial_building(city_root, b["pos"], b["size"], b["col"], b["glass"])
 
 
@@ -1103,7 +1103,7 @@ func _add_avenue_tree(parent: Node3D, pos: Vector3) -> void:
 	trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	tree.add_child(trunk)
 
-	for offset in [Vector3(0.0, 3.8, 0.0), Vector3(-0.75, 3.4, 0.5), Vector3(0.75, 3.5, -0.4)]:
+	for offset: Vector3 in [Vector3(0.0, 3.8, 0.0), Vector3(-0.75, 3.4, 0.5), Vector3(0.75, 3.5, -0.4)]:
 		var crown := MeshInstance3D.new()
 		var sm := SphereMesh.new()
 		sm.radius = 1.45 if offset.x == 0.0 else 1.05

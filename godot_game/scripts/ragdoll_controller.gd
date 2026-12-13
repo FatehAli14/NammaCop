@@ -56,8 +56,8 @@ func activate_ragdoll(character_root: Node3D, impulse: Vector3) -> Node3D:
 
 	# Hide original kinematic limbs (preserve metadata for player recovery)
 	var hidden_nodes: Array[Node3D] = []
-	for limb_var in [torso, head, arm_l, arm_r, leg_l, leg_r]:
-		var limb := limb_var as Node3D
+	for limb_var: Node3D in [torso, head, arm_l, arm_r, leg_l, leg_r]:
+		var limb: Node3D = limb_var as Node3D
 		if is_instance_valid(limb):
 			limb.visible = false
 			hidden_nodes.append(limb)
@@ -122,7 +122,7 @@ func activate_ragdoll(character_root: Node3D, impulse: Vector3) -> Node3D:
 			_rng.randf_range(-4.5, 4.5)
 		)
 		torso_rb.apply_torque_impulse(spin * torso_rb.mass * 0.35)
-	for limb_rb in [head_rb, arm_l_rb, arm_r_rb, leg_l_rb, leg_r_rb]:
+	for limb_rb: RigidBody3D in [head_rb, arm_l_rb, arm_r_rb, leg_l_rb, leg_r_rb]:
 		if limb_rb != null:
 			var jitter := Vector3(_rng.randf_range(-1.2, 1.2), _rng.randf_range(0.0, 1.4), _rng.randf_range(-1.2, 1.2))
 			limb_rb.apply_central_impulse((hit_dir * 0.72 + jitter) * limb_rb.mass)
@@ -146,7 +146,7 @@ func restore_character(character_root: Node3D, ragdoll_node: Node3D = null) -> v
 		var visual_root := character_root.find_child("VisualRoot", true, false) as Node3D
 		if visual_root != null:
 			visual_root.visible = true
-			for part_name in ["Torso", "Head", "ArmL", "ArmR", "LegL", "LegR"]:
+			for part_name: String in ["Torso", "Head", "ArmL", "ArmR", "LegL", "LegR"]:
 				var part := visual_root.get_node_or_null(part_name) as Node3D
 				if part != null:
 					part.visible = true
