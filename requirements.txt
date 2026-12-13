@@ -1,0 +1,8 @@
+ursina>=8.0.0
+panda3d>=1.10.15
+openvino>=2025.0.0
+openvino-genai>=2025.0.0
+huggingface_hub>=0.24.0
+pillow>=10.0.0
+numpy>=1.26.0
+pydantic>=2.0.0

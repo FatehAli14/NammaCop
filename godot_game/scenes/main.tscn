@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/asset_loader.gd" id="2_loader"]
+[ext_resource type="Script" path="res://scripts/world_builder.gd" id="3_world"]
+[ext_resource type="Script" path="res://scripts/traffic_manager.gd" id="4_traffic"]
+[ext_resource type="Script" path="res://scripts/civilian_manager.gd" id="5_civilians"]
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="6_player"]
+[ext_resource type="Script" path="res://scripts/character_switcher.gd" id="7_switcher"]
+[ext_resource type="Script" path="res://scripts/quest_manager.gd" id="8_quests"]
+[ext_resource type="Script" path="res://scripts/ragdoll_controller.gd" id="9_ragdoll"]
+[ext_resource type="Script" path="res://scripts/hud_controller.gd" id="10_hud"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.36
+height = 1.78
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="AssetLoader" type="Node" parent="."]
+script = ExtResource("2_loader")
+
+[node name="WorldBuilder" type="Node3D" parent="."]
+script = ExtResource("3_world")
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("4_traffic")
+
+[node name="CivilianManager" type="Node3D" parent="."]
+script = ExtResource("5_civilians")
+
+[node name="PlayerCop" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.2, -16)
+script = ExtResource("6_player")
+role = "cop"
+display_name = "Constable Vikram"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerCop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="PlayerCivilian" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.2, -19.5)
+script = ExtResource("6_player")
+role = "civilian"
+display_name = "Aarav"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerCivilian"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="CharacterSwitcher" type="Node3D" parent="."]
+script = ExtResource("7_switcher")
+
+[node name="QuestManager" type="Node" parent="."]
+script = ExtResource("8_quests")
+
+[node name="RagdollController" type="Node" parent="."]
+script = ExtResource("9_ragdoll")
+
+[node name="AIRequest" type="HTTPRequest" parent="."]
+timeout = 12.0
+
+[node name="HUDController" type="CanvasLayer" parent="."]
+script = ExtResource("10_hud")
